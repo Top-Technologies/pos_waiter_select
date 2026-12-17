@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_waiter_select.OrderReceiptWaiter"
+       t-inherit="point_of_sale.OrderReceipt"
+       t-inherit-mode="extension">
+        <xpath expr="//ReceiptHeader" position="after">
+            <t t-if="props.data.waiterName">
+                <div class="pos-receipt-order-data">
+                    Waiter: <span t-esc="props.data.waiterName"/>
+                </div>
+            </t>
+        </xpath>
+    </t>
+</templates>

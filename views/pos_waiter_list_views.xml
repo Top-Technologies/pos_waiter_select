@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_hr_employee_waiter_list" model="ir.ui.view">
+        <field name="name">hr.employee.waiter.list</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <list string="Waiters">
+                <field name="name"/>
+                <field name="job_id"/>
+                <field name="department_id"/>
+                <field name="work_phone"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_pos_waiter_list" model="ir.actions.act_window">
+        <field name="name">Waiters</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_hr_employee_waiter_list"/>
+    </record>
+
+    <menuitem id="menu_pos_waiter_list"
+              name="Waiters"
+              parent="point_of_sale.menu_point_config_product"
+              action="action_pos_waiter_list"
+              sequence="50"/>
+</odoo>

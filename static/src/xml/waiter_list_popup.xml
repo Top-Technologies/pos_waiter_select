@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_waiter_select.WaiterListPopup" owl="1">
+        <Dialog title="props.title" size="'md'" footer="false">
+            <div class="list-group">
+                <t t-foreach="props.list" t-as="item" t-key="item.id">
+                    <button type="button"
+                            class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-3 px-3"
+                            t-att-class="item.isSelected ? 'active' : ''"
+                            t-on-click="() => this.selectItem(item.item)">
+                        <div>
+                            <i class="fa fa-user me-2" aria-hidden="true"/>
+                            <span class="fw-bold"><t t-esc="item.label"/></span>
+                        </div>
+                        <i t-if="item.isSelected" class="fa fa-check" aria-hidden="true"/>
+                    </button>
+                </t>
+                <div t-if="!props.list.length" class="text-center text-muted py-4">
+                    No waiters found.
+                </div>
+            </div>
+        </Dialog>
+    </t>
+</templates>

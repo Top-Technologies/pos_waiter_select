@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_waiter_select.ControlButtonsWaiter"
+       t-inherit="point_of_sale.ControlButtons"
+       t-inherit-mode="extension">
+        <xpath expr="//OrderlineNoteButton" position="after">
+            <button type="button"
+                    class="btn btn-light btn-lg lh-lg flex-grow-1"
+                    t-on-click="() => this.onSelectWaiter()">
+                <i class="fa fa-user me-1" aria-hidden="true"/>
+                <span t-esc="selectedWaiterName"/>
+            </button>
+        </xpath>
+    </t>
+</templates>
